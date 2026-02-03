@@ -1,0 +1,127 @@
+﻿@* @model FormReportSystem.Models.FormReport *@
+@model FormReportSystem.ViewModels.FormReports.FormReportCreateViewModel
+@{
+    ViewData["Title"] = "新增表單";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>新增表單</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <div class="row">
+                        <div class="col-md-8 mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" placeholder="請輸入表單標題" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="ReportDate" class="form-label"></label>
+                            <input asp-for="ReportDate" type="date" class="form-control" />
+                            <span asp-validation-for="ReportDate" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Reporter" class="form-label"></label>
+                            <input asp-for="Reporter" class="form-control" placeholder="請輸入填報人姓名" />
+                            <span asp-validation-for="Reporter" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select"
+                                    asp-items="Html.GetEnumSelectList<FormReportSystem.Models.ReportStatus>()">
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Content" class="form-label"></label>
+                        <textarea asp-for="Content" class="form-control" rows="6"
+                                  placeholder="請輸入表單內容..."></textarea>
+                        <span asp-validation-for="Content" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Remarks" class="form-label"></label>
+                        <textarea asp-for="Remarks" class="form-control" rows="3"
+                                  placeholder="備註（選填）"></textarea>
+                        <span asp-validation-for="Remarks" class="text-danger small"></span>
+                    </div>
+
+                    <!-- ★115.01.17 新增：檔案上傳區塊 -->
+                    <div class="mb-3">
+                        <label asp-for="Attachments" class="form-label">
+                            <i class="bi bi-paperclip me-1"></i>附件檔案
+                        </label>
+                        <input asp-for="Attachments" type="file" class="form-control" multiple
+                               accept=".pdf,.doc,.docx,.odf,.odt,.ods,.odp,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.bmp" />
+                        <span asp-validation-for="Attachments" class="text-danger small"></span>
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            支援格式：PDF、DOC、DOCX、ODF、XLS、XLSX、JPG、PNG、GIF、BMP（單檔最大 10MB，可多選）
+                        </div>
+                    </div>
+
+                    <!--115.01.17 已選檔案預覽 -->
+                    <div id="filePreview" class="mb-3" style="display: none;">
+                        <label class="form-label text-muted">已選擇的檔案：</label>
+                        <ul id="fileList" class="list-group"></ul>
+                    </div>
+
+                    
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>返回列表
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle me-1"></i>建立表單
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+   @*  <partial name="_ValidationScriptsPartial" /> *@
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        //115.01.17 檔案選擇預覽
+        document.getElementById('Attachments').addEventListener('change', function (e) {
+            var preview = document.getElementById('filePreview');
+            var list = document.getElementById('fileList');
+            list.innerHTML = '';
+
+            if (this.files.length > 0) {
+                preview.style.display = 'block';
+                for (var i = 0; i < this.files.length; i++) {
+                    var file = this.files[i];
+                    var sizeMB = (file.size / 1024 / 1024).toFixed(2);
+                    var li = document.createElement('li');
+                    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                    li.innerHTML = '<span><i class="bi bi-file-earmark me-2"></i>' + file.name + '</span>' +
+                                   '<span class="badge bg-secondary">' + sizeMB + ' MB</span>';
+                    list.appendChild(li);
+                }
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+    </script>
+}

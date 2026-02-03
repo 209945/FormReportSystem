@@ -1,0 +1,104 @@
+﻿@{
+    ViewData["Title"] = "首頁";
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-lg-10">
+        <div class="text-center mb-5">
+            <h1 class="display-5 fw-bold text-primary">
+                <i class="bi bi-clipboard-data me-2"></i>表單填報系統
+            </h1>
+            <p class="lead text-muted">簡單、高效的表單管理平台</p>
+        </div>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-plus-circle display-4 text-primary mb-3"></i>
+                            <h5 class="card-title">新增表單</h5>
+                            <p class="card-text text-muted">建立新的填報表單</p>
+                            <a asp-controller="FormReports" asp-action="Create" class="btn btn-primary">
+                                <i class="bi bi-plus me-1"></i>開始填報
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-list-ul display-4 text-success mb-3"></i>
+                            <h5 class="card-title">我的表單</h5>
+                            <p class="card-text text-muted">查看與管理已填報的表單</p>
+                            <a asp-controller="FormReports" asp-action="Index" class="btn btn-success">
+                                <i class="bi bi-eye me-1"></i>查看列表
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-bar-chart display-4 text-info mb-3"></i>
+                            <h5 class="card-title">統計資訊</h5>
+                            <p class="card-text text-muted">查看填報統計與分析</p>
+                            <button class="btn btn-info text-white" disabled>
+                                <i class="bi bi-graph-up me-1"></i>即將推出
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="card p-5 text-center">
+                <div class="card-body">
+                    <i class="bi bi-shield-lock display-1 text-muted mb-4"></i>
+                    <h3>歡迎使用表單填報系統</h3>
+                    <p class="text-muted mb-4">請先登入或註冊帳號以開始使用系統功能</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>登入
+                        </a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-person-plus me-2"></i>註冊
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-4">
+                <div class="col-md-4">
+                    <div class="card h-100 p-3">
+                        <div class="card-body text-center">
+                            <i class="bi bi-lightning-charge display-5 text-warning mb-3"></i>
+                            <h5>快速填報</h5>
+                            <p class="text-muted small">簡潔的介面設計，讓您快速完成表單填報</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-3">
+                        <div class="card-body text-center">
+                            <i class="bi bi-shield-check display-5 text-success mb-3"></i>
+                            <h5>安全可靠</h5>
+                            <p class="text-muted small">完善的權限控管，確保資料安全</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 p-3">
+                        <div class="card-body text-center">
+                            <i class="bi bi-clock-history display-5 text-info mb-3"></i>
+                            <h5>歷程追蹤</h5>
+                            <p class="text-muted small">完整記錄表單狀態變更歷程</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

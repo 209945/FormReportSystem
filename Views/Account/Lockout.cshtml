@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "帳號鎖定";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow text-center p-5">
+            <i class="bi bi-lock-fill display-1 text-warning mb-4"></i>
+            <h2 class="text-warning">帳號已鎖定</h2>
+            <p class="text-muted mb-4">由於多次登入失敗，您的帳號已被暫時鎖定。<br />請稍後再試。</p>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                <i class="bi bi-house me-1"></i>返回首頁
+            </a>
+        </div>
+    </div>
+</div>

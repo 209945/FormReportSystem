@@ -1,0 +1,426 @@
+﻿@* filepath: d:\01.應用服務組\環保罰單改善追蹤系統\EnvironmentalFine\FormReportSystem\Views\FormReports\History.cshtml *@
+@using System.Text.Json
+@model List<FormReportSystem.Models.FormReportHistory>
+@{
+    ViewData["Title"] = "修改歷史記錄";
+    var formReport = ViewBag.FormReport as FormReportSystem.Models.FormReport;
+
+    // 解析 JSON 為變更明細的輔助方法
+    List<FormReportSystem.Services.ChangeDetail>? ParseChangeDetails(string? json)
+    {
+        if (string.IsNullOrEmpty(json)) return null;
+        try
+        {
+            return JsonSerializer.Deserialize<List<FormReportSystem.Services.ChangeDetail>>(json);
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    // 將舊格式 JSON 轉換為清單格式（每個欄位一行）
+    List<(string fieldName, string value)> ParseOldJsonToList(string? json)
+    {
+        var result = new List<(string fieldName, string value)>();
+        if (string.IsNullOrEmpty(json)) return result;
+
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            foreach (var prop in doc.RootElement.EnumerateObject())
+            {
+                var fieldName = prop.Name switch
+                {
+                    "Title" => "表單標題",
+                    "Content" => "表單內容",
+                    "Reporter" => "填報人",
+                    "ReportDate" => "填報日期",
+                    "Status" => "狀態",
+                    "Remarks" => "備註",
+                    _ => prop.Name
+                };
+
+                var value = prop.Value.ToString();
+
+                // 狀態轉換為中文
+                if (prop.Name == "Status")
+                {
+                    value = value switch
+                    {
+                        "Draft" => "草稿",
+                        "Submitted" => "已提交",
+                        "Approved" => "已審核",
+                        "Rejected" => "已退回",
+                        _ => value
+                    };
+                }
+
+                // 日期格式化
+                if (prop.Name == "ReportDate" && DateTime.TryParse(value, out var dt))
+                {
+                    value = dt.ToString("yyyy/MM/dd");
+                }
+
+                // 處理空值
+                if (string.IsNullOrEmpty(value) || value == "null")
+                {
+                    value = "(空白)";
+                }
+                // 截斷過長內容
+                else if (value.Length > 100)
+                {
+                    value = value.Substring(0, 100) + "...";
+                }
+
+                result.Add((fieldName, value));
+            }
+        }
+        catch { }
+
+        return result;
+    }
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-clock-history me-2"></i>修改歷史記錄</h2>
+    <p class="mb-0">表單 #@formReport?.Id「@formReport?.Title」的完整修改紀錄</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span>
+                    <i class="bi bi-list-ul me-1"></i>
+                    共 @Model.Count 筆記錄
+                </span>
+                <div>
+                    <a asp-action="Details" asp-route-id="@formReport?.Id" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-eye me-1"></i>檢視表單
+                    </a>
+                    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-left me-1"></i>返回列表
+                    </a>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                @if (Model.Any())
+                {
+                    <div class="timeline p-4">
+                        @foreach (var history in Model)
+                        {
+                            var iconClass = history.ActionType switch
+                            {
+                                FormReportSystem.Models.HistoryActionType.Created => "bi-plus-circle-fill text-success",
+                                FormReportSystem.Models.HistoryActionType.Updated => "bi-pencil-fill text-primary",
+                                FormReportSystem.Models.HistoryActionType.StatusChanged => "bi-flag-fill text-warning",
+                                FormReportSystem.Models.HistoryActionType.AttachmentAdded => "bi-paperclip text-info",
+                                FormReportSystem.Models.HistoryActionType.AttachmentDeleted => "bi-trash-fill text-danger",
+                                FormReportSystem.Models.HistoryActionType.Deleted => "bi-x-circle-fill text-danger",
+                                _ => "bi-circle text-secondary"
+                            };
+
+                            var borderClass = history.ActionType switch
+                            {
+                                FormReportSystem.Models.HistoryActionType.Created => "border-success",
+                                FormReportSystem.Models.HistoryActionType.Updated => "border-primary",
+                                FormReportSystem.Models.HistoryActionType.StatusChanged => "border-warning",
+                                FormReportSystem.Models.HistoryActionType.AttachmentAdded => "border-info",
+                                FormReportSystem.Models.HistoryActionType.AttachmentDeleted => "border-danger",
+                                FormReportSystem.Models.HistoryActionType.Deleted => "border-danger",
+                                _ => "border-secondary"
+                            };
+
+                            var badgeClass = history.ActionType switch
+                            {
+                                FormReportSystem.Models.HistoryActionType.Created => "bg-success",
+                                FormReportSystem.Models.HistoryActionType.Updated => "bg-primary",
+                                FormReportSystem.Models.HistoryActionType.StatusChanged => "bg-warning text-dark",
+                                FormReportSystem.Models.HistoryActionType.AttachmentAdded => "bg-info",
+                                FormReportSystem.Models.HistoryActionType.AttachmentDeleted => "bg-danger",
+                                FormReportSystem.Models.HistoryActionType.Deleted => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+
+                            var displayIp = history.IpAddress == "::1" ? "本機" : history.IpAddress;
+                            var changeDetails = ParseChangeDetails(history.ChangedFields);
+
+                            <div class="timeline-item mb-4">
+                                <div class="d-flex">
+                                    <div class="timeline-icon me-3 text-center" style="width: 40px;">
+                                        <i class="bi @iconClass fs-4"></i>
+                                    </div>
+                                    <div class="timeline-content flex-grow-1">
+                                        <div class="card @borderClass border-start border-4 shadow-sm">
+                                            <div class="card-body">
+                                                <!-- 標題列 -->
+                                                <div class="d-flex justify-content-between align-items-start mb-2 flex-wrap">
+                                                    <div class="mb-1">
+                                                        <span class="badge @badgeClass me-2">
+                                                            @Html.DisplayFor(m => history.ActionType)
+                                                        </span>
+                                                        <strong>@history.ModifiedByUserName</strong>
+                                                        <span class="text-muted">(@history.ModifiedByRole)</span>
+                                                    </div>
+                                                    <div class="text-end text-muted small">
+                                                        <div><i class="bi bi-clock me-1"></i>@history.ModifiedAt.ToString("yyyy/MM/dd HH:mm:ss")</div>
+                                                        @if (!string.IsNullOrEmpty(displayIp))
+                                                        {
+                                                            <div><i class="bi bi-pc-display me-1"></i>@displayIp</div>
+                                                        }
+                                                    </div>
+                                                </div>
+
+                                                <!-- 摘要說明 -->
+                                                <div class="mb-2 fs-6">
+                                                    <i class="bi bi-info-circle me-1 text-muted"></i>
+                                                    @history.Summary
+                                                </div>
+
+                                                <!-- 編輯動作：顯示變更明細（預設收合） -->
+                                                @if (history.ActionType == FormReportSystem.Models.HistoryActionType.Updated)
+                                                {
+                                                    @if (changeDetails != null && changeDetails.Any())
+                                                    {
+                                                        <!-- 新格式：結構化變更明細 -->
+                                                        <div class="mt-3">
+                                                            <button class="btn btn-sm btn-outline-primary" type="button"
+                                                                    data-bs-toggle="collapse"
+                                                                    data-bs-target="#detail-@history.Id">
+                                                                <i class="bi bi-eye me-1"></i>查看詳細變更
+                                                            </button>
+                                                            <div class="collapse mt-2" id="detail-@history.Id">
+                                                                <div class="table-responsive">
+                                                                    <table class="table table-sm table-bordered mb-0 align-middle">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th style="width: 100px;" class="text-center th-field">欄位</th>
+                                                                                <th class="text-center th-old">修改前</th>
+                                                                                <th class="text-center th-new">修改後</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            @foreach (var change in changeDetails)
+                                                                            {
+                                                                                <tr>
+                                                                                    <td class="fw-bold bg-light text-nowrap text-center">
+                                                                                        @change.FieldName
+                                                                                    </td>
+                                                                                    <td class="change-old">
+                                                                                        @(change.OldValue ?? "(空白)")
+                                                                                    </td>
+                                                                                    <td class="change-new">
+                                                                                        @(change.NewValue ?? "(空白)")
+                                                                                    </td>
+                                                                                </tr>
+                                                                            }
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (!string.IsNullOrEmpty(history.OldValues) || !string.IsNullOrEmpty(history.NewValues))
+                                                    {
+                                                        <!-- 舊格式：轉換為表格顯示 -->
+                                                        var oldList = ParseOldJsonToList(history.OldValues);
+                                                        var newList = ParseOldJsonToList(history.NewValues);
+
+                                                        <div class="mt-3">
+                                                            <button class="btn btn-sm btn-outline-primary" type="button"
+                                                                    data-bs-toggle="collapse"
+                                                                    data-bs-target="#detail-@history.Id">
+                                                                <i class="bi bi-eye me-1"></i>查看詳細變更
+                                                            </button>
+                                                            <div class="collapse mt-2" id="detail-@history.Id">
+                                                                <div class="row g-3">
+                                                                    <!-- 修改前 -->
+                                                                    <div class="col-md-6">
+                                                                        <div class="card border-0 h-100">
+                                                                            <div class="card-header th-old py-2">
+                                                                                <i class="bi bi-dash-circle me-1"></i>修改前
+                                                                            </div>
+                                                                            <div class="card-body p-0">
+                                                                                <table class="table table-sm mb-0">
+                                                                                    <tbody>
+                                                                                        @foreach (var item in oldList)
+                                                                                        {
+                                                                                            <tr>
+                                                                                                <td class="fw-bold bg-light text-nowrap" style="width: 80px;">@item.fieldName</td>
+                                                                                                <td class="text-break change-old">@item.value</td>
+                                                                                            </tr>
+                                                                                        }
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <!-- 修改後 -->
+                                                                    <div class="col-md-6">
+                                                                        <div class="card border-0 h-100">
+                                                                            <div class="card-header th-new py-2">
+                                                                                <i class="bi bi-plus-circle me-1"></i>修改後
+                                                                            </div>
+                                                                            <div class="card-body p-0">
+                                                                                <table class="table table-sm mb-0">
+                                                                                    <tbody>
+                                                                                        @foreach (var item in newList)
+                                                                                        {
+                                                                                            <tr>
+                                                                                                <td class="fw-bold bg-light text-nowrap" style="width: 80px;">@item.fieldName</td>
+                                                                                                <td class="text-break change-new">@item.value</td>
+                                                                                            </tr>
+                                                                                        }
+                                                                                    </tbody>
+                                                                                </table>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                }
+
+                                                <!-- 建立動作：顯示初始內容 -->
+                                                @if (history.ActionType == FormReportSystem.Models.HistoryActionType.Created)
+                                                {
+                                                    @if (changeDetails != null && changeDetails.Any())
+                                                    {
+                                                        <div class="mt-3">
+                                                            <button class="btn btn-sm btn-outline-success" type="button"
+                                                                    data-bs-toggle="collapse"
+                                                                    data-bs-target="#create-@history.Id">
+                                                                <i class="bi bi-eye me-1"></i>查看建立內容
+                                                            </button>
+                                                            <div class="collapse mt-2" id="create-@history.Id">
+                                                                <table class="table table-sm table-bordered mb-0">
+                                                                    <tbody>
+                                                                        @foreach (var detail in changeDetails)
+                                                                        {
+                                                                            <tr>
+                                                                                <td class="fw-bold bg-light" style="width: 100px;">@detail.FieldName</td>
+                                                                                <td>@detail.NewValue</td>
+                                                                            </tr>
+                                                                        }
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else if (!string.IsNullOrEmpty(history.NewValues))
+                                                    {
+                                                        var createList = ParseOldJsonToList(history.NewValues);
+                                                        <div class="mt-3">
+                                                            <button class="btn btn-sm btn-outline-success" type="button"
+                                                                    data-bs-toggle="collapse"
+                                                                    data-bs-target="#create-@history.Id">
+                                                                <i class="bi bi-eye me-1"></i>查看建立內容
+                                                            </button>
+                                                            <div class="collapse mt-2" id="create-@history.Id">
+                                                                <table class="table table-sm table-bordered mb-0">
+                                                                    <tbody>
+                                                                        @foreach (var item in createList)
+                                                                        {
+                                                                            <tr>
+                                                                                <td class="fw-bold bg-light" style="width: 100px;">@item.fieldName</td>
+                                                                                <td>@item.value</td>
+                                                                            </tr>
+                                                                        }
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                }
+
+                                                <!-- 狀態變更：顯示狀態箭頭 -->
+                                                @if (history.ActionType == FormReportSystem.Models.HistoryActionType.StatusChanged && changeDetails != null)
+                                                {
+                                                    var statusChange = changeDetails.FirstOrDefault();
+                                                    if (statusChange != null)
+                                                    {
+                                                        <div class="d-flex align-items-center mt-2">
+                                                            <span class="badge bg-secondary fs-6 me-2">@statusChange.OldValue</span>
+                                                            <i class="bi bi-arrow-right-circle-fill text-primary fs-5 mx-2"></i>
+                                                            <span class="badge bg-primary fs-6">@statusChange.NewValue</span>
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 text-muted">
+                        <i class="bi bi-inbox fs-1"></i>
+                        <p class="mt-2">尚無修改記錄</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .timeline-item:not(:last-child) {
+        position: relative;
+    }
+
+    .timeline-item:not(:last-child)::before {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 45px;
+        bottom: -16px;
+        width: 2px;
+        background: #dee2e6;
+    }
+
+    /* 表格標題 - 欄位（灰藍色） */
+    .th-field {
+        background-color: #e2e8f0 !important;
+        color: #1e293b !important;
+        font-weight: 600;
+    }
+
+    /* 表格標題 - 修改前（柔和淺紅） */
+    .th-old {
+        background-color: #fee2e2 !important;
+        color: #991b1b !important;
+        font-weight: 600;
+    }
+
+    /* 表格標題 - 修改後（柔和淺綠） */
+    .th-new {
+        background-color: #d1fae5 !important;
+        color: #065f46 !important;
+        font-weight: 600;
+    }
+
+    /* 表格內容 - 修改前 */
+    .change-old {
+        background-color: #fef2f2 !important; /* 更淺的紅 */
+        color: #b91c1c;
+    }
+
+    /* 表格內容 - 修改後 */
+    .change-new {
+        background-color: #ecfdf5 !important; /* 更淺的綠 */
+        color: #047857;
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .text-break {
+        word-break: break-word;
+    }
+</style>

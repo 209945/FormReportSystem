@@ -1,0 +1,200 @@
+﻿@model FormReportSystem.Models.FormReport
+@{
+    ViewData["Title"] = "編輯表單";
+}
+
+<!-- 在頁面頂部的 page-header 區塊修改 -->
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h2><i class="bi bi-pencil me-2"></i>編輯表單</h2>
+        <p class="mb-0">修改表單 #@Model.Id 的資訊</p>
+    </div>
+    <!-- ★115.01.25 新增：查看歷史記錄按鈕 -->
+    <a asp-action="History" asp-route-id="@Model.Id" class="btn btn-outline-info">
+        <i class="bi bi-clock-history me-2"></i>查看修改歷史
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body p-4">
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <input type="hidden" asp-for="Id" />
+                    <input type="hidden" asp-for="UserId" />
+                    <input type="hidden" asp-for="CreatedAt" />
+
+                    <div class="mb-4">
+                        <label asp-for="Title" class="form-label fw-bold">
+                            <i class="bi bi-card-heading me-1"></i>標題
+                        </label>
+                        <input asp-for="Title" class="form-control form-control-lg" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Content" class="form-label fw-bold">
+                            <i class="bi bi-file-text me-1"></i>內容
+                        </label>
+                        <textarea asp-for="Content" class="form-control" rows="6"></textarea>
+                        <span asp-validation-for="Content" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="Reporter" class="form-label fw-bold">
+                                <i class="bi bi-person me-1"></i>填報人
+                            </label>
+                            <input asp-for="Reporter" class="form-control" />
+                            <span asp-validation-for="Reporter" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label asp-for="ReportDate" class="form-label fw-bold">
+                                <i class="bi bi-calendar me-1"></i>填報日期
+                            </label>
+                            <input asp-for="ReportDate" class="form-control" type="date" />
+                            <span asp-validation-for="ReportDate" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Status" class="form-label fw-bold">
+                            <i class="bi bi-flag me-1"></i>狀態
+                        </label>
+                        <select asp-for="Status" class="form-select" asp-items="Html.GetEnumSelectList<FormReportSystem.Models.ReportStatus>()"></select>
+                        <span asp-validation-for="Status" class="text-danger"></span>
+                    </div>
+                    
+                     @*   115.01.17 *@
+                    <div class="mb-4">
+                        <label asp-for="Remarks" class="form-label fw-bold">
+                            <i class="bi bi-chat-left-text me-1"></i>備註
+                        </label>
+                        <textarea asp-for="Remarks" class="form-control" rows="3" placeholder="備註（選填）"></textarea>
+                        <span asp-validation-for="Remarks" class="text-danger"></span>
+                    </div>
+
+                    <!-- ★ 已上傳的附件 -->
+                    @if (Model.Attachments != null && Model.Attachments.Any())
+                    {
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">
+                                <i class="bi bi-folder me-1"></i>已上傳的附件 (@Model.Attachments.Count 個檔案)
+                            </label>
+                            <ul class="list-group">
+                                @foreach (var attachment in Model.Attachments)
+                                {
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <div>
+                                            @{
+                                                var ext = System.IO.Path.GetExtension(attachment.OriginalFileName).ToLower();
+                                                var iconClass = ext switch
+                                                {
+                                                    ".pdf" => "bi-file-earmark-pdf text-danger",
+                                                    ".doc" or ".docx" => "bi-file-earmark-word text-primary",
+                                                    ".xls" or ".xlsx" => "bi-file-earmark-excel text-success",
+                                                    ".jpg" or ".jpeg" or ".png" or ".gif" or ".bmp" => "bi-file-earmark-image text-info",
+                                                    _ => "bi-file-earmark text-secondary"
+                                                };
+                                            }
+                                            <i class="bi @iconClass me-2"></i>
+                                            <a asp-action="DownloadAttachment" asp-route-id="@attachment.Id"
+                                               class="text-decoration-none">
+                                                @attachment.OriginalFileName
+                                            </a>
+                                            <small class="text-muted ms-2">
+                                                (@((attachment.FileSize / 1024.0 / 1024.0).ToString("F2")) MB)
+                                            </small>
+                                        </div>
+                                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                                onclick="confirmDeleteAttachment(@attachment.Id, '@attachment.OriginalFileName')">
+                                            <i class="bi bi-trash"></i> 刪除
+                                        </button>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+
+                    <!-- ★ 上傳新附件 -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">
+                            <i class="bi bi-paperclip me-1"></i>新增附件
+                        </label>
+                        <input type="file" name="newAttachments" class="form-control" multiple
+                               accept=".pdf,.doc,.docx,.odf,.odt,.ods,.odp,.xls,.xlsx,.jpg,.jpeg,.png,.gif,.bmp" />
+                        <div class="form-text">
+                            <i class="bi bi-info-circle me-1"></i>
+                            支援格式：PDF、DOC、DOCX、ODF、XLS、XLSX、JPG、PNG、GIF、BMP（單檔最大 10MB，可多選）
+                        </div>
+                    </div>
+
+                    <!--115.01.17 新檔案預覽 -->
+                    <div id="filePreview" class="mb-4" style="display: none;">
+                        <label class="form-label text-muted">已選擇的新檔案：</label>
+                        <ul id="fileList" class="list-group"></ul>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>返回列表
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle me-2"></i>儲存變更
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@* @section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+ *@
+<!--115.01.17 刪除附件的隱藏表單 -->
+<form id="deleteAttachmentForm" asp-action="DeleteAttachment" method="post" style="display:none;">
+    <input type="hidden" name="id" id="deleteAttachmentId" />
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // 檔案選擇預覽
+        document.querySelector('input[name="newAttachments"]').addEventListener('change', function (e) {
+            var preview = document.getElementById('filePreview');
+            var list = document.getElementById('fileList');
+            list.innerHTML = '';
+
+            if (this.files.length > 0) {
+                preview.style.display = 'block';
+                for (var i = 0; i < this.files.length; i++) {
+                    var file = this.files[i];
+                    var sizeMB = (file.size / 1024 / 1024).toFixed(2);
+                    var li = document.createElement('li');
+                    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                    li.innerHTML = '<span><i class="bi bi-file-earmark me-2"></i>' + file.name + '</span>' +
+                                   '<span class="badge bg-secondary">' + sizeMB + ' MB</span>';
+                    list.appendChild(li);
+                }
+            } else {
+                preview.style.display = 'none';
+            }
+        });
+
+        // 確認刪除附件
+        function confirmDeleteAttachment(id, fileName) {
+            if (confirm('確定要刪除附件「' + fileName + '」嗎？此操作無法復原。')) {
+                document.getElementById('deleteAttachmentId').value = id;
+                document.getElementById('deleteAttachmentForm').submit();
+            }
+        }
+    </script>
+}

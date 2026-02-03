@@ -1,0 +1,162 @@
+﻿@model FormReportSystem.Models.FormReport
+@{
+    ViewData["Title"] = "表單詳情";
+    var statusClass = Model.Status switch
+    {
+        FormReportSystem.Models.ReportStatus.Draft => "status-draft",
+        FormReportSystem.Models.ReportStatus.Submitted => "status-submitted",
+        FormReportSystem.Models.ReportStatus.Approved => "status-approved",
+        FormReportSystem.Models.ReportStatus.Rejected => "status-rejected",
+        _ => "status-draft"
+    };
+}
+
+<div class="page-header">
+    <h2><i class="bi bi-file-earmark-text me-2"></i>表單詳情</h2>
+    <p class="mb-0">檢視表單 #@Model.Id 的完整資訊</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">@Model.Title</h4>
+                    <span class="badge-status @statusClass">@Html.DisplayFor(model => model.Status)</span>
+                </div>
+            </div>
+            <div class="card-body p-4">
+                <dl class="row">
+                    <dt class="col-sm-3"><i class="bi bi-hash me-1"></i>編號</dt>
+                    <dd class="col-sm-9">@Model.Id</dd>
+
+                    <dt class="col-sm-3"><i class="bi bi-person me-1"></i>填報人</dt>
+                    <dd class="col-sm-9">@Model.Reporter</dd>
+
+                    <dt class="col-sm-3"><i class="bi bi-calendar me-1"></i>填報日期</dt>
+                    <dd class="col-sm-9">@Model.ReportDate.ToString("yyyy/MM/dd")</dd>
+
+                    <dt class="col-sm-3"><i class="bi bi-clock me-1"></i>建立時間</dt>
+                    <dd class="col-sm-9">@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm:ss")</dd>
+
+                    @if (Model.UpdatedAt.HasValue)
+                    {
+                        <dt class="col-sm-3"><i class="bi bi-clock-history me-1"></i>更新時間</dt>
+                        <dd class="col-sm-9">@Model.UpdatedAt.Value.ToString("yyyy/MM/dd HH:mm:ss")</dd>
+                    }
+                </dl>
+
+                <hr />
+
+                <h5><i class="bi bi-file-text me-1"></i>內容</h5>
+                <div class="bg-light p-3 rounded">
+                    @Html.Raw(Model.Content.Replace("\n", "<br/>"))
+                </div>
+                <!-- ★115.01.17 附件區塊 -->
+                @if (!string.IsNullOrEmpty(Model.Remarks))
+                {
+                    <h5><i class="bi bi-chat-left-text me-1"></i>備註</h5>
+                    <div class="bg-light p-3 rounded mb-4">
+                        @Html.Raw(Model.Remarks.Replace("\n", "<br/>"))
+                    </div>
+                }
+
+                <!-- ★115.01.17 附件區塊 -->
+                @if (Model.Attachments != null && Model.Attachments.Any())
+                {
+                    <hr />
+                    <h5><i class="bi bi-paperclip me-1"></i>附件 (@Model.Attachments.Count 個檔案)</h5>
+                    <div class="row">
+                        @foreach (var attachment in Model.Attachments)
+                        {
+                            var ext = System.IO.Path.GetExtension(attachment.OriginalFileName).ToLower();
+                            var isImage = new[] { ".jpg", ".jpeg", ".png", ".gif", ".bmp" }.Contains(ext);
+                            var iconClass = ext switch
+                            {
+                                ".pdf" => "bi-file-earmark-pdf text-danger",
+                                ".doc" or ".docx" => "bi-file-earmark-word text-primary",
+                                ".xls" or ".xlsx" => "bi-file-earmark-excel text-success",
+                                ".jpg" or ".jpeg" or ".png" or ".gif" or ".bmp" => "bi-file-earmark-image text-info",
+                                _ => "bi-file-earmark text-secondary"
+                            };
+
+                            <div class="col-md-6 mb-3">
+                                <div class="card h-100">
+                                    @if (isImage)
+                                    {
+                                        <!-- 圖片預覽 -->
+                                        <img src="~/@attachment.FilePath" class="card-img-top"
+                                             alt="@attachment.OriginalFileName"
+                                             style="max-height: 200px; object-fit: contain; background: #f8f9fa; cursor: pointer;"
+                                             onclick="showImageModal('@Url.Content("~/" + attachment.FilePath)', '@attachment.OriginalFileName')" />
+                                    }
+                                    <div class="card-body py-2">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div class="text-truncate" style="max-width: 70%;">
+                                                <i class="bi @iconClass me-1"></i>
+                                                <small>@attachment.OriginalFileName</small>
+                                            </div>
+                                            <a asp-action="DownloadAttachment" asp-route-id="@attachment.Id"
+                                               class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-download"></i>
+                                            </a>
+                                        </div>
+                                        <small class="text-muted">
+                                            @((attachment.FileSize / 1024.0 / 1024.0).ToString("F2")) MB
+                                            · @attachment.UploadedAt.ToString("yyyy/MM/dd HH:mm")
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }   @* 115.01.17 *@
+            </div> 
+            <div class="card-footer bg-white py-3">
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>返回列表
+                    </a>
+                    <div>
+                        <!-- ★115.01.25 新增：查看歷史記錄按鈕 -->
+                        <a asp-action="History" asp-route-id="@Model.Id" class="btn btn-outline-info">
+                            <i class="bi bi-clock-history me-2"></i>修改歷史
+                        </a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                            <i class="bi bi-pencil me-2"></i>編輯
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger ms-2">
+                            <i class="bi bi-trash me-2"></i>刪除
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 圖片放大 Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="imageModalTitle">圖片預覽</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img id="imageModalImg" src="" class="img-fluid" alt="預覽圖片" />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function showImageModal(src, title) {
+            document.getElementById('imageModalImg').src = src;
+            document.getElementById('imageModalTitle').textContent = title;
+            var modal = new bootstrap.Modal(document.getElementById('imageModal'));
+            modal.show();
+        }
+    </script>
+}

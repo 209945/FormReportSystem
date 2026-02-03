@@ -1,0 +1,413 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\services\\formhistoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:services\\formhistoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\controllers\\formreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:controllers\\formreportscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\models\\formreporthistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:models\\formreporthistory.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\models\\formreport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:models\\formreport.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\viewmodels\\formreports\\formreportcreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:viewmodels\\formreports\\formreportcreateviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\models\\formreportattachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:models\\formreportattachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\viewmodels\\account\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:viewmodels\\account\\loginviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\create1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\create1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\formreports\\index1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\formreports\\index1.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\account\\accessdenied.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:data\\seeddata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|d:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\environmentalfine\\formreportsystem\\migrations\\20260112081617_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F5F3981F-1806-4879-881B-E4EB671B75AF}|FormReportSystem.csproj|solutionrelative:migrations\\20260112081617_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "History.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\History.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\History.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\History.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\History.cshtml",
+              "ViewState": "AgIAAB4BAAAAAAAAAAAUwCQBAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-25T07:20:03.306Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FormHistoryService.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Services\\FormHistoryService.cs",
+              "RelativeDocumentMoniker": "Services\\FormHistoryService.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Services\\FormHistoryService.cs",
+              "RelativeToolTip": "Services\\FormHistoryService.cs",
+              "ViewState": "AgIAAFMBAAAAAAAAAAAYwGYBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T07:12:49.443Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FormReportHistory.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Models\\FormReportHistory.cs",
+              "RelativeDocumentMoniker": "Models\\FormReportHistory.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Models\\FormReportHistory.cs",
+              "RelativeToolTip": "Models\\FormReportHistory.cs",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAAAFQAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T07:08:56.572Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FormReport.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Models\\FormReport.cs",
+              "RelativeDocumentMoniker": "Models\\FormReport.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Models\\FormReport.cs",
+              "RelativeToolTip": "Models\\FormReport.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAywDsAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T06:58:24.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FormReportsController.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Controllers\\FormReportsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FormReportsController.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Controllers\\FormReportsController.cs",
+              "RelativeToolTip": "Controllers\\FormReportsController.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAAADsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T08:08:00.016Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAC4AAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T08:04:12.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "FormReportCreateViewModel.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\ViewModels\\FormReports\\FormReportCreateViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\FormReports\\FormReportCreateViewModel.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\ViewModels\\FormReports\\FormReportCreateViewModel.cs",
+              "RelativeToolTip": "ViewModels\\FormReports\\FormReportCreateViewModel.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAYwAoAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-17T05:57:05.041Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:10:09.178Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\Details.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Details.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\Details.cshtml",
+              "ViewState": "AgIAAGsAAAAAAAAAAIA9wHsAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T09:06:07.618Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAowAsAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T08:07:33.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADYAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T08:02:58.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "LoginViewModel.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\ViewModels\\Account\\LoginViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\Account\\LoginViewModel.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\ViewModels\\Account\\LoginViewModel.cs",
+              "RelativeToolTip": "ViewModels\\Account\\LoginViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-25T05:42:17.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Register.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAFkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:10:26.894Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\Index.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Index.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\Index.cshtml",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAADQAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:11:27.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FormReportAttachment.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Models\\FormReportAttachment.cs",
+              "RelativeDocumentMoniker": "Models\\FormReportAttachment.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Models\\FormReportAttachment.cs",
+              "RelativeToolTip": "Models\\FormReportAttachment.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA8wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-17T05:52:11.575Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Create1.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Create1.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\Create1.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Create1.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\Create1.cshtml",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEcAAABIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:42:24.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\Create.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Create.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\Create.cshtml",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAAAEgAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:42:25.883Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Delete.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\Delete.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Delete.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\Delete.cshtml",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAACEAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T09:09:30.638Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "Index1.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Index1.cshtml",
+              "RelativeDocumentMoniker": "Views\\FormReports\\Index1.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\FormReports\\Index1.cshtml",
+              "RelativeToolTip": "Views\\FormReports\\Index1.cshtml",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:54:38.689Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAALYAAAAAAAAAAAA9wMAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:09:09.055Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABkAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:09:33.546Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "20260112081617_InitialCreate.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Migrations\\20260112081617_InitialCreate.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260112081617_InitialCreate.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Migrations\\20260112081617_InitialCreate.cs",
+              "RelativeToolTip": "Migrations\\20260112081617_InitialCreate.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAA8wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T08:16:17.815Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AccessDenied.cshtml",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\AccessDenied.cshtml",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Views\\Account\\AccessDenied.cshtml",
+              "RelativeToolTip": "Views\\Account\\AccessDenied.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T08:10:43.312Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "SeedData.cs",
+              "DocumentMoniker": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Data\\SeedData.cs",
+              "RelativeDocumentMoniker": "Data\\SeedData.cs",
+              "ToolTip": "D:\\01.\u61C9\u7528\u670D\u52D9\u7D44\\\u74B0\u4FDD\u7F70\u55AE\u6539\u5584\u8FFD\u8E64\u7CFB\u7D71\\EnvironmentalFine\\FormReportSystem\\Data\\SeedData.cs",
+              "RelativeToolTip": "Data\\SeedData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T08:06:07.127Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
